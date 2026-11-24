@@ -1,0 +1,9 @@
+flowchart LR
+    M[medir.py<br/>20 solicitudes por segundo] -->|GET código activo| A[FastAPI local]
+    A --> D[(SQLite WAL)]
+    A -->|302 y Location| M
+    M --> C[CSV de solicitudes<br/>Estado y duración]
+    M -->|Sondeos separados de conteo| S[API de estadísticas]
+    S --> D
+    C --> R[resultado.json<br/>Disponibilidad y latencia]
+    S --> F[frescura.csv<br/>Visibilidad del incremento]

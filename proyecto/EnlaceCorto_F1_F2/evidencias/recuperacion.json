@@ -1,0 +1,7 @@
+{
+  "connection_errors_detected": 5,
+  "outage_probes": 5,
+  "availability_during_outage_percent": 0,
+  "persistent_visit_after_restart": true,
+  "note": "Ca\u00edda y reinicio del \u00fanico proceso local. No es failover."
+}

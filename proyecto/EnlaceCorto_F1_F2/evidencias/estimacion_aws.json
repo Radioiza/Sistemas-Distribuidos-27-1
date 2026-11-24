@@ -1,0 +1,74 @@
+{
+  "fecha": "2026-11-23",
+  "region": "us-east-1",
+  "moneda": "USD",
+  "tipo": "Estimación propia con tarifas oficiales; no exportación de calculadora",
+  "partidas": [
+    {
+      "concepto": "EC2 Linux t3.micro",
+      "cantidad": 730,
+      "unidad": "hora",
+      "tarifa_usd": "0.0104",
+      "mensual_usd": "7.59",
+      "fuente": "https://aws.amazon.com/ec2/instance-types/t3/"
+    },
+    {
+      "concepto": "EBS gp3",
+      "cantidad": 10,
+      "unidad": "GB-mes",
+      "tarifa_usd": "0.08",
+      "mensual_usd": "0.80",
+      "fuente": "https://aws.amazon.com/ebs/pricing/"
+    },
+    {
+      "concepto": "RDS PostgreSQL db.t3.micro Single-AZ",
+      "cantidad": 730,
+      "unidad": "hora",
+      "tarifa_usd": "0.018",
+      "mensual_usd": "13.14",
+      "fuente": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.json"
+    },
+    {
+      "concepto": "RDS gp3",
+      "cantidad": 20,
+      "unidad": "GB-mes",
+      "tarifa_usd": "0.115",
+      "mensual_usd": "2.30",
+      "fuente": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.json"
+    },
+    {
+      "concepto": "ALB",
+      "cantidad": 730,
+      "unidad": "hora",
+      "tarifa_usd": "0.0225",
+      "mensual_usd": "16.43",
+      "fuente": "https://aws.amazon.com/elasticloadbalancing/pricing/"
+    },
+    {
+      "concepto": "ALB capacidad supuesta 1 LCU/h",
+      "cantidad": 730,
+      "unidad": "LCU-hora",
+      "tarifa_usd": "0.008",
+      "mensual_usd": "5.84",
+      "fuente": "https://aws.amazon.com/elasticloadbalancing/pricing/"
+    },
+    {
+      "concepto": "IPv4 públicas 3 × 730 h",
+      "cantidad": 2190,
+      "unidad": "IP-hora",
+      "tarifa_usd": "0.005",
+      "mensual_usd": "10.95",
+      "fuente": "https://aws.amazon.com/vpc/pricing/"
+    },
+    {
+      "concepto": "Provisión S3 para versiones pequeñas",
+      "cantidad": 1,
+      "unidad": "provisión mensual",
+      "tarifa_usd": "0.03",
+      "mensual_usd": "0.03",
+      "fuente": "https://aws.amazon.com/s3/pricing/"
+    }
+  ],
+  "total_mensual": "57.08",
+  "anual": "684.96"
+}

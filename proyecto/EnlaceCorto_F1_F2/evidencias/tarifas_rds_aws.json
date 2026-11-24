@@ -1,0 +1,101 @@
+{
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.json",
+  "consultado": "2026-11-23",
+  "extracto": [
+    {
+      "terms": {
+        "TGN7QDJF2AGFU9XA.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "TGN7QDJF2AGFU9XA",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "TGN7QDJF2AGFU9XA.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "TGN7QDJF2AGFU9XA.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD 0.018 per db.t3.micro Single-AZ instance hour (or partial hour) running PostgreSQL",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0180000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "product": {
+        "sku": "TGN7QDJF2AGFU9XA",
+        "productFamily": "Database Instance",
+        "attributes": {
+          "servicecode": "AmazonRDS",
+          "location": "US East (N. Virginia)",
+          "locationType": "AWS Region",
+          "instanceType": "db.t3.micro",
+          "currentGeneration": "Yes",
+          "instanceFamily": "General purpose",
+          "vcpu": "2",
+          "physicalProcessor": "Intel Skylake E5 2686 v5 (2.5 GHz)",
+          "memory": "1 GiB",
+          "storage": "EBS Only",
+          "networkPerformance": "Low to Moderate",
+          "processorArchitecture": "64-bit",
+          "engineCode": "14",
+          "databaseEngine": "PostgreSQL",
+          "licenseModel": "No license required",
+          "deploymentOption": "Single-AZ",
+          "usagetype": "InstanceUsage:db.t3.micro",
+          "operation": "CreateDBInstance:0014",
+          "instanceTypeFamily": "T3",
+          "normalizationSizeFactor": "0.5",
+          "regionCode": "us-east-1",
+          "servicename": "Amazon Relational Database Service",
+          "unbundledLicensing": "FALSE"
+        }
+      }
+    },
+    {
+      "terms": {
+        "KYVYY29G957PKY3B.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "KYVYY29G957PKY3B",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "KYVYY29G957PKY3B.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "KYVYY29G957PKY3B.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.115 per GB-month of provisioned GP3 storage running PostgreSQL",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Mo",
+              "pricePerUnit": {
+                "USD": "0.1150000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "product": {
+        "sku": "KYVYY29G957PKY3B",
+        "productFamily": "Database Storage",
+        "attributes": {
+          "servicecode": "AmazonRDS",
+          "location": "US East (N. Virginia)",
+          "locationType": "AWS Region",
+          "storageMedia": "SSD",
+          "volumeType": "General Purpose-GP3",
+          "minVolumeSize": "5 GB",
+          "maxVolumeSize": "16 TB",
+          "engineCode": "14",
+          "databaseEngine": "PostgreSQL",
+          "deploymentOption": "Single-AZ",
+          "usagetype": "RDS:GP3-Storage",
+          "operation": "CreateDBInstance:0014",
+          "regionCode": "us-east-1",
+          "servicename": "Amazon Relational Database Service"
+        }
+      }
+    }
+  ]
+}
