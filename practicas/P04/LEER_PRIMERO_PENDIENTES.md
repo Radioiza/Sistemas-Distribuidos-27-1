@@ -11,9 +11,13 @@ El [informe en PDF](P2_Equipo04_7CV1.pdf) integra las cinco actividades. La [ver
 | A5 | Presupuesto para el comercio y ensayo de 575 palabras sobre EnlaceCorto, empleo y multinube. | [Presupuesto exportado de Azure](../../evidencias/P04/A5/retail-azure.xlsx) y [captura del estimador](../../evidencias/P04/A5/retail-azure.jpg). |
 | Presentación | Portada, conclusiones, bibliografía e integración en 21 páginas. | [Informe PDF](P2_Equipo04_7CV1.pdf). |
 
-## Pendiente del equipo
+## Cierre de las siete tarifas de A1 · 26 de noviembre de 2026
 
-En la matriz A1 del avance de Julissa quedan siete importes por confirmar. Corresponden a Cloud SQL, MySQL HeatWave, Cosmos DB serverless, OCI NoSQL, Cloud CDN, Azure DNS y OCI Monitoring/Logging. El importe de MySQL en A2 corresponde a una configuración concreta en Querétaro. A1 usa su propio escenario de referencia. La versión editable permite incorporar las correcciones de A1 y volver a imprimir el PDF en A4.
+Brian completó las siete celdas de la matriz de Julissa en las páginas 3 y 4 del informe. Cada celda identifica la modalidad, la unidad de cobro y enlaza la tarifa oficial. La comparación de bases incluye un ejemplo de cómputo de Cloud SQL y el importe de MySQL de OCI del laboratorio A2.
+
+- Google Cloud publica las tarifas de [Cloud SQL](https://cloud.google.com/sql/pricing) y [Cloud CDN](https://cloud.google.com/cdn/pricing).
+- Microsoft detalla [Cosmos DB serverless](https://azure.microsoft.com/en-us/pricing/details/cosmos-db/serverless/) y [Azure DNS](https://azure.microsoft.com/en-us/pricing/details/dns/). Para la verificación se usaron también los medidores de la [API de precios minoristas](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices).
+- En la lista de Oracle, MySQL usa B108030 y B92426, NoSQL aprovisionado usa B89737–B89739 y la ingesta de métricas y el almacenamiento de registros usan B90925 y B92593. [Tarifas de OCI](https://www.oracle.com/cloud/price-list/) y [modalidades de NoSQL](https://www.oracle.com/database/nosql/pricing/).
 
 ## Distribución original
 
