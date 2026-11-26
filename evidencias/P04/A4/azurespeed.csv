@@ -1,0 +1,3 @@
+Geography,Region,Region ID,Datacenter Location,Median Latency (ms),Samples,Latest,Status,Last Successful Sample (UTC)
+Mexico,Mexico Central,mexicocentral,Querétaro State,18,10,18 ms,OK,2026-11-26T19:23:25.029Z
+United States,East US,eastus,Virginia,67,10,74 ms,OK,2026-11-26T19:23:25.086Z
