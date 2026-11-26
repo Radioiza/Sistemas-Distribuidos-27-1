@@ -6,11 +6,11 @@
 |---|---|
 | A1 | Juan Carlos elaboró el mapa y el comparativo de responsabilidades. |
 | A2 | Juan Carlos documentó ocho modelos de despliegue. Brian respondió los cuatro casos de aplicación. |
-| A3 | Julissa documentó seis familias de servicios en AWS con [diez capturas anotadas](../../evidencias/P03/A3). Brian incorporó las seis fichas de Azure a partir de la documentación de Microsoft. |
+| A3 | Julissa documentó seis familias de servicios en AWS con [diez capturas anotadas](../../evidencias/P03/A3). Brian recorrió el portal de Azure y documentó las mismas seis familias, el inicio y el filtro de región con [ocho capturas anotadas](../../evidencias/P03/A3/azure). |
 | A4 | Brian desplegó una función Lambda y una HTTP API en Ohio. [Las siete capturas y las respuestas](../../evidencias/P03/A4) documentan la configuración, las invocaciones y la eliminación de la pila. La [plantilla y las instrucciones](lab/README.md) permiten repetir el laboratorio. |
 | A5 | Se integró el ensayo de 560 palabras de Julissa y sus referencias. |
 
-**Pendiente de A3.** El equipo solo tiene acceso a AWS. La guía de trabajo pide cubrir los servicios en dos consolas. Falta la evidencia directa del segundo proveedor. Las fichas de Azure identifican su fuente documental.
+**A3 completada el 26 de noviembre.** El informe reúne 18 capturas de los dos proveedores. En Azure se observó Mexico Central en el filtro de Service Health. El Centro de Kubernetes devolvió `AccessDenied` al consultar el inventario. Las condiciones de los planes provienen de las fuentes citadas en el informe. También se conservan los [recortes de Azure sin anotaciones y con datos personales ocultos](../../evidencias/P03/A3/azure/originales).
 
 ## Reparto original del 22 de noviembre
 
