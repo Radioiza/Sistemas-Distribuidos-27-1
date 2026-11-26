@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Practica 3 del grupo 7CV1 - saludo HTTP
+
+Resources:
+  Saludo:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.13
+      Handler: index.responder
+      MemorySize: 128
+      Timeout: 3
+      InlineCode: |
+        import json
+        from datetime import datetime, timezone
+
+        def responder(event, context):
+            parametros = event.get("queryStringParameters") or {}
+            nombre = (parametros.get("nombre") or "").strip()
+            if nombre:
+                estado = 200
+                cuerpo = {
+                    "nombre": nombre,
+                    "fecha_hora": datetime.now(timezone.utc).isoformat(),
+                    "proveedor": "AWS",
+                    "mensaje": f"¡Bienvenido a la práctica 3, {nombre}!",
+                }
+            else:
+                estado = 400
+                cuerpo = {"error": "Indica el parámetro nombre."}
+
+            return {
+                "statusCode": estado,
+                "headers": {"Content-Type": "application/json; charset=utf-8"},
+                "body": json.dumps(cuerpo, ensure_ascii=False),
+            }
+      Events:
+        Peticion:
+          Type: HttpApi
+          Properties:
+            Path: /saludo
+            Method: GET
+  Registro:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName:
+        Fn::Sub: /aws/lambda/${Saludo}
+      RetentionInDays: 1
+
+Outputs:
+  Url:
+    Description: Ruta GET del laboratorio
+    Value:
+      Fn::Sub: https://${ServerlessHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/saludo

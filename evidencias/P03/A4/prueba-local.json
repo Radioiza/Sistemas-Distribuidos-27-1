@@ -1,0 +1,45 @@
+{
+  "entorno": "Python local",
+  "resultados": [
+    {
+      "consulta": {
+        "nombre": "Brian"
+      },
+      "estado": 200,
+      "cuerpo": {
+        "nombre": "Brian",
+        "fecha_hora": "2026-11-26T18:42:44.424412+00:00",
+        "proveedor": "AWS",
+        "mensaje": "¡Bienvenido a la práctica 3, Brian!"
+      }
+    },
+    {
+      "consulta": {
+        "nombre": "María José"
+      },
+      "estado": 200,
+      "cuerpo": {
+        "nombre": "María José",
+        "fecha_hora": "2026-11-26T18:42:44.426037+00:00",
+        "proveedor": "AWS",
+        "mensaje": "¡Bienvenido a la práctica 3, María José!"
+      }
+    },
+    {
+      "consulta": null,
+      "estado": 400,
+      "cuerpo": {
+        "error": "Indica el parámetro nombre."
+      }
+    },
+    {
+      "consulta": {
+        "nombre": " "
+      },
+      "estado": 400,
+      "cuerpo": {
+        "error": "Indica el parámetro nombre."
+      }
+    }
+  ]
+}
