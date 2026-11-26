@@ -1,4 +1,20 @@
-# Práctica 3 · Instrucciones para completar el 66 % restante
+# Práctica 3 · Informe del equipo
+
+**26 de noviembre de 2026 · Grupo 7CV1.** [Informe en PDF](P3_Reporte_Equipo.pdf) y [versión editable en Word](P3_Reporte_Equipo.docx).
+
+| Actividad | Aportación integrada |
+|---|---|
+| A1 | Juan Carlos elaboró el mapa y el comparativo de responsabilidades. |
+| A2 | Juan Carlos documentó ocho modelos de despliegue. Brian respondió los cuatro casos de aplicación. |
+| A3 | Julissa documentó seis familias de servicios en AWS con [diez capturas anotadas](../../evidencias/P03/A3). Brian incorporó las seis fichas de Azure a partir de la documentación de Microsoft. |
+| A4 | Brian desplegó una función Lambda y una HTTP API en Ohio. [Las siete capturas y las respuestas](../../evidencias/P03/A4) documentan la configuración, las invocaciones y la eliminación de la pila. La [plantilla y las instrucciones](lab/README.md) permiten repetir el laboratorio. |
+| A5 | Se integró el ensayo de 560 palabras de Julissa y sus referencias. |
+
+**Pendiente de A3.** El equipo solo tiene acceso a AWS. La guía de trabajo pide cubrir los servicios en dos consolas. Falta la evidencia directa del segundo proveedor. Las fichas de Azure identifican su fuente documental.
+
+## Reparto original del 22 de noviembre
+
+Las instrucciones siguientes corresponden al corte del 34 % y explican cómo se dividió el trabajo.
 
 **Punto de partida.** Abran `P3_Reporte_Avance34.docx` para continuar el informe. El PDF del mismo nombre sirve para revisar el corte que entregó Juan Carlos. El archivo `Mapa_modelos_servicio.png` es la figura original para reinsertarla si cambia la maquetación.
 

@@ -1,0 +1,28 @@
+{
+  "region": "us-east-2",
+  "metodo": "GET",
+  "ruta": "/saludo",
+  "entorno": "HTTPS público de API Gateway",
+  "invocaciones": [
+    {
+      "nombre": "Brian",
+      "estado": 200,
+      "respuesta": {
+        "nombre": "Brian",
+        "fecha_hora": "2026-11-26T18:59:40.649642+00:00",
+        "proveedor": "AWS",
+        "mensaje": "¡Bienvenido a la práctica 3, Brian!"
+      }
+    },
+    {
+      "nombre": "María José",
+      "estado": 200,
+      "respuesta": {
+        "nombre": "María José",
+        "fecha_hora": "2026-11-26T18:59:41.052178+00:00",
+        "proveedor": "AWS",
+        "mensaje": "¡Bienvenido a la práctica 3, María José!"
+      }
+    }
+  ]
+}
