@@ -12,6 +12,7 @@
 - [Práctica 3 · Informe del equipo y evidencias](practicas/P03/LEER_PRIMERO_PENDIENTES.md).
 - [Práctica 4 · Comparación de proveedores e informe del equipo](practicas/P04/LEER_PRIMERO_PENDIENTES.md).
 - [Proyecto: EnlaceCorto](proyecto/PROPUESTA.md).
+- [EnlaceCorto · Fase 3, demostración de particiones y réplica](proyecto/EnlaceCorto_F3/README.md).
 - [Índice de evidencias](evidencias/P01/README.md).
 - [Bitácora de trabajo real](bitacora/2026-10-01.md).
 

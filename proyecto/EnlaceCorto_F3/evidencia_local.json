@@ -1,0 +1,67 @@
+{
+  "fecha_utc": "2026-12-09T05:29:30.488352+00:00",
+  "entorno": "PostgreSQL local",
+  "version_pg": "17.6",
+  "enlaces_de_la_prueba": [
+    "dd-TOzl5",
+    "faH9ffWJ",
+    "EuFKgJHe",
+    "IrVhG9YR",
+    "NRW2rSfo",
+    "rAc_1Yfl",
+    "SnvzdywW",
+    "AU3B2kP1",
+    "aoCQmbwM",
+    "SIY9oQiz",
+    "k0yS1aUe",
+    "rTRZLz6P"
+  ],
+  "redirecciones_302": 36,
+  "visitas_de_la_prueba_por_particion": {
+    "visits_p0": 3,
+    "visits_p1": 15,
+    "visits_p2": 6,
+    "visits_p3": 12
+  },
+  "visitas_de_la_prueba_en_replica": 36,
+  "estado_streaming": [
+    "streaming",
+    "async"
+  ],
+  "relaciones_consultadas_para_primer_codigo": [
+    "visits_p3"
+  ],
+  "estadisticas_del_primer_codigo": {
+    "code": "dd-TOzl5",
+    "source": "read_replica",
+    "consistency": "eventual",
+    "total": 3,
+    "by_day_utc": {
+      "2026-12-09": 3
+    }
+  },
+  "panel_al_final": {
+    "particiones": [
+      {
+        "nombre": "visits_p0",
+        "visitas": 3
+      },
+      {
+        "nombre": "visits_p1",
+        "visitas": 15
+      },
+      {
+        "nombre": "visits_p2",
+        "visitas": 6
+      },
+      {
+        "nombre": "visits_p3",
+        "visitas": 12
+      }
+    ],
+    "replica": {
+      "es_replica": true,
+      "visitas": 36
+    }
+  }
+}
