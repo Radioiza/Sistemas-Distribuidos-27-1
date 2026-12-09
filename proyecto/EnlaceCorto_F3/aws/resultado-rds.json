@@ -1,0 +1,43 @@
+{
+  "fecha_utc": "2026-12-09T06:08:07.249809+00:00",
+  "region": "us-east-1",
+  "motor": "18.3",
+  "enlaces": 12,
+  "redirecciones_http_302": 36,
+  "panel": {
+    "particiones": [
+      {
+        "nombre": "visits_p0",
+        "visitas": 15
+      },
+      {
+        "nombre": "visits_p1",
+        "visitas": 6
+      },
+      {
+        "nombre": "visits_p2",
+        "visitas": 3
+      },
+      {
+        "nombre": "visits_p3",
+        "visitas": 12
+      }
+    ],
+    "replica": {
+      "es_replica": true,
+      "visitas": 36
+    }
+  },
+  "estadisticas": {
+    "code": "qIP9kCSg",
+    "source": "read_replica",
+    "consistency": "eventual",
+    "total": 3,
+    "by_day_utc": {
+      "2026-12-09": 3
+    }
+  },
+  "particion_consultada": [
+    "visits_p3"
+  ]
+}

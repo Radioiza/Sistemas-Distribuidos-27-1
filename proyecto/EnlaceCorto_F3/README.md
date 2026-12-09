@@ -2,14 +2,14 @@
 
 **¿Dónde queda una visita después de abrir un enlace corto?** El primario de PostgreSQL la registra en una de cuatro particiones. Un segundo proceso PostgreSQL recibe los cambios y atiende las consultas de estadísticas. La demostración corre en Windows y usa una sola máquina.
 
-[Lámina para proyectar](Fase_3_para_exponer.pdf) · [Evidencia de la corrida](evidencia_local.json) · [Esquema SQL](schema.sql)
+[Láminas para proyectar](Fase_3_para_exponer.pdf) · [Prueba en AWS](aws/README.md) · [Resultado emitido por AWS](aws/resultado-rds.json) · [Evidencia local](evidencia_local.json) · [Esquema SQL](schema.sql)
 
 ## Demostración ante el grupo
 
 1. En la computadora de Brian, abre [Abrir_demo.cmd](Abrir_demo.cmd) con doble clic. Se abre el panel y la clave de esta instalación se copia al portapapeles. Pégala en **Clave de administración** y pulsa **Consultar enlaces**. Si ya está abierto, el mismo archivo vuelve a abrir el panel.
 2. Pulsa **Consultar particiones y réplica**. Anota el total inicial. Crea un enlace, por ejemplo a `https://example.org/`, y abre el enlace corto una vez. Regresa al panel.
 3. Pulsa **Consultar enlaces** para ver la visita de ese enlace. Pulsa **Consultar particiones y réplica** para mostrar qué partición aumentó y cómo cambia el total de la réplica. La copia es asíncrona. Si aún muestra el valor anterior, vuelve a consultar.
-4. Proyecta la lámina y señala el ejemplo de la corrida guardada. PostgreSQL eligió una sola partición al consultar un código específico. Un enlace popular concentra sus visitas en la misma partición. La réplica permite separar lecturas, mientras que las escrituras siguen dependiendo del primario.
+4. Proyecta las dos láminas. La primera explica la corrida local. La segunda muestra la misma API en AWS, donde el primario y la réplica estuvieron en zonas de disponibilidad diferentes. En ambas corridas, PostgreSQL eligió una sola partición al consultar un código específico.
 
 Al terminar una sesión iniciada desde la terminal, pulsa **Ctrl+C** en esa terminal. Los enlaces permanecen para el siguiente ensayo. La clave local da acceso al panel y debe quedar fuera de las capturas.
 
@@ -60,7 +60,7 @@ Cada corrida añade 12 enlaces y 36 visitas. El verificador cuenta solo sus prop
 | Una base RDS en la referencia del equipo | 28.58 USD/mes | PostgreSQL db.t3.small Single-AZ, 20 GB en Virginia del Norte, cotización histórica de P01. |
 | Primario y réplica de igual tamaño | 57.16 USD/mes | Proyección ilustrativa de dos unidades a la tarifa anterior. Cubre únicamente bases y su almacenamiento bajo esos supuestos. |
 
-La [exportación de AWS Pricing Calculator](../../evidencias/P01/costos/P01_A3_aws_eeuu_oficial.json) cotiza una base. El escenario de dos bases es una extrapolación. Quedan pendientes la cotización específica y la comprobación de la replicación en AWS si se exige evidencia de nube.
+La [exportación de AWS Pricing Calculator](../../evidencias/P01/costos/P01_A3_aws_eeuu_oficial.json) cotiza una base `db.t3.small`. La [prueba de diciembre](aws/README.md) usó dos bases `db.t4g.micro` y verificó la replicación. El subtotal público equivalente de esas bases para 730 horas es de 27.96 USD antes de créditos. La tabla regional de esa prueba incluye sus supuestos y alcance.
 
 ## Procedencia y contribución
 
