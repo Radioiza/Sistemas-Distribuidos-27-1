@@ -8,6 +8,8 @@
 
 El código `qIP9kCSg` registró tres visitas. La API devolvió las tres desde la réplica y el plan SQL del primario consultó únicamente `visits_p3`. CloudFormation marcó la pila `enlacecorto-f3-1208` como `CREATE_COMPLETE` a las 00:09:08 del 9 de diciembre, hora de Ciudad de México. [Salida JSON de CloudFormation](resultado-rds.json) · [Captura de las bases disponibles en RDS](rds-disponible.png).
 
+**Cierre del laboratorio.** El 9 de diciembre, CloudFormation registró la eliminación de la réplica a las 00:14:46, del primario a las 00:17:50 y de la pila completa a las 00:17:57, hora de Ciudad de México. El inventario de RDS en Virginia del Norte volvió a mostrar cero bases. S3 confirmó la eliminación de la copia de la plantilla. [Comprobante de eliminación](cierre-cloudformation.png).
+
 La [plantilla](plantilla.py) empaqueta la misma API y el mismo esquema SQL que se usan en Windows. Crea un primario PostgreSQL y una réplica de lectura en la misma región, ambos privados, Single-AZ y de clase `db.t4g.micro`. El cliente de prueba es una EC2 `t3.micro` en la VPC predeterminada. La API escucha únicamente en la interfaz local de ese cliente y se conecta a ambas bases mediante TLS.
 
 La [prueba](prueba.py) crea 12 enlaces, comprueba 36 respuestas HTTP 302 y consulta los conteos en el primario y la réplica. También comprueba el plan SQL de un código. El resultado se devuelve en la salida `Evidencia` de CloudFormation. El cliente usa un rol con permiso de lectura sobre la única contraseña temporal del laboratorio. La contraseña, los usuarios de la API y su clave de administración quedan fuera de la salida.
