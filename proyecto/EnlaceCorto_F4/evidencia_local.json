@@ -1,0 +1,154 @@
+{
+  "fecha_utc": "2026-12-09T08:51:37.198062+00:00",
+  "entorno": "PostgreSQL local + balanceador local",
+  "version_pg": "16.2",
+  "instancias_al_inicio": [
+    "api-1",
+    "api-2"
+  ],
+  "funcional": {
+    "enlaces": 12,
+    "redirecciones_302": 36,
+    "instancias_que_atendieron_escrituras": [
+      "api-1",
+      "api-2"
+    ]
+  },
+  "carga_20_sol_s_75_s": {
+    "solicitudes": 1500,
+    "redirecciones_correctas": 1499,
+    "porcentaje_correctas": 99.93,
+    "fallidas": {
+      "502": 1
+    },
+    "p50_ms": 23.9,
+    "p95_ms": 36.3,
+    "p99_ms": 178.2,
+    "max_ms": 941.5,
+    "por_instancia": {
+      "-": 1,
+      "api-1": 192,
+      "api-2": 420,
+      "api-3": 444,
+      "api-4": 443
+    }
+  },
+  "ventana_5_s_tras_la_caida": {
+    "solicitudes": 101,
+    "redirecciones_correctas": 100,
+    "porcentaje_correctas": 99.01,
+    "fallidas": {
+      "502": 1
+    },
+    "p50_ms": 23.4,
+    "p95_ms": 31.8,
+    "p99_ms": 40.7,
+    "max_ms": 58.0,
+    "por_instancia": {
+      "-": 1,
+      "api-2": 25,
+      "api-3": 25,
+      "api-4": 50
+    }
+  },
+  "reposo_2_sol_s_45_s": {
+    "solicitudes": 90,
+    "redirecciones_correctas": 90,
+    "porcentaje_correctas": 100.0,
+    "fallidas": {},
+    "p50_ms": 23.6,
+    "p95_ms": 35.6,
+    "p99_ms": 48.2,
+    "max_ms": 48.2,
+    "por_instancia": {
+      "api-2": 44,
+      "api-3": 2,
+      "api-4": 44
+    }
+  },
+  "instancia_terminada": "api-1",
+  "recuperacion_s": 2.5,
+  "instancias_al_final_de_la_carga": [
+    "api-4",
+    "api-2",
+    "api-3"
+  ],
+  "instancias_al_final": [
+    "api-4",
+    "api-2"
+  ],
+  "eventos": [
+    {
+      "s": 5.7,
+      "tipo": "escalado_salida",
+      "detalle": "16.3 sol/s > 8 por instancia; 2 → 3"
+    },
+    {
+      "s": 5.7,
+      "tipo": "lanzamiento",
+      "detalle": "api-3 en el puerto 18113 (autoescalado)"
+    },
+    {
+      "s": 7.1,
+      "tipo": "en_servicio",
+      "detalle": "api-3 pasó el chequeo de salud"
+    },
+    {
+      "s": 30.0,
+      "tipo": "falla_simulada",
+      "detalle": "se terminó abruptamente api-1 (pid 42)"
+    },
+    {
+      "s": 30.3,
+      "tipo": "falla_detectada",
+      "detalle": "api-1 no respondió al chequeo de salud"
+    },
+    {
+      "s": 30.3,
+      "tipo": "terminacion",
+      "detalle": "api-1 (reemplazo por falla)"
+    },
+    {
+      "s": 30.3,
+      "tipo": "lanzamiento",
+      "detalle": "api-4 en el puerto 18111 (reemplazo de instancia caída)"
+    },
+    {
+      "s": 32.5,
+      "tipo": "en_servicio",
+      "detalle": "api-4 pasó el chequeo de salud"
+    },
+    {
+      "s": 77.8,
+      "tipo": "escalado_entrada",
+      "detalle": "15.0 sol/s; 3 → 2"
+    },
+    {
+      "s": 78.0,
+      "tipo": "terminacion",
+      "detalle": "api-3 (escalado de entrada tras drenar)"
+    }
+  ],
+  "visitas": {
+    "esperadas": 1625,
+    "primario": 1625,
+    "replica": 1625,
+    "segundos_hasta_igualar": 0.04,
+    "api_stats": 1625
+  },
+  "estado_streaming": [
+    "streaming",
+    "async"
+  ],
+  "criterios": {
+    "redirecciones_correctas_>=99%": true,
+    "p95_<500ms_a_20_sol_s": true,
+    "escalado_de_salida": true,
+    "falla_detectada_y_reemplazada": true,
+    "escalado_de_entrada": true,
+    "replica_consistente_<60s": true,
+    "estadisticas_api_coinciden": true,
+    "streaming_async": true
+  },
+  "aprobada": true
+}

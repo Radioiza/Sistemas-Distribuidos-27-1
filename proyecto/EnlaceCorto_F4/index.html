@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnlaceCorto</title>
+<style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#142c40;background:#f2f5f7}*{box-sizing:border-box}body{max-width:1080px;margin:0 auto;padding:50px 28px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}h1{font-size:48px;letter-spacing:-2px;margin:0}header p{margin:8px 0;color:#607080}.eyebrow{color:#087c74;font-weight:700;letter-spacing:2px;font-size:12px}.auth{max-width:310px}input,button{font:inherit;border-radius:8px;padding:13px 16px}input{border:1px solid #bccbd4;background:white;min-width:0;width:100%;margin-top:6px}label{font-size:14px;font-weight:600}main{padding:28px;background:#fff;border-radius:16px}form{display:flex;gap:12px;align-items:end}form label{flex:1}button{border:0;background:#087c74;color:white;cursor:pointer;font-weight:600}button:disabled{opacity:.5}button.secondary{padding:8px 12px;background:#e6eeee;color:#124c4b;font-size:13px}#status{min-height:24px;color:#075c55;margin:16px 0}article{border-top:1px solid #dbe4e9;padding:20px 0;display:flex;justify-content:space-between;gap:20px}article p{margin:8px 0;color:#607080;overflow-wrap:anywhere}a{color:#087c74;font-size:20px;font-weight:700}footer{font-size:13px;color:#647786;margin-top:24px}.count{font-size:30px;font-weight:700;margin-bottom:10px}.tools{text-align:right;min-width:150px}#empty{color:#647786;padding:20px 0}code{font-size:13px}@media(max-width:700px){header{display:block}.auth{margin-top:24px}form,article{display:block}button{margin-top:8px}.tools{text-align:left}h1{font-size:40px}}
+</style>
+<header><div><div class="eyebrow">SISTEMAS DISTRIBUIDOS</div><h1>EnlaceCorto</h1><p>Comparte un enlace. Consulta sus visitas.</p></div><div class="auth"><label for="key">Clave de administración</label><input id="key" type="password" autocomplete="off" placeholder="Clave de esta sesión"><button class="secondary" id="refresh">Consultar enlaces</button></div></header>
+<main><form id="create"><label for="url">Dirección original<input id="url" type="url" required placeholder="https://www.ipn.mx/"></label><button>Acortar enlace</button></form><p id="status" role="status" aria-live="polite">Introduce la clave para administrar tus enlaces.</p><section id="links" aria-label="Enlaces creados"><p id="empty">Tus enlaces aparecerán aquí.</p></section></main>
+<footer>Fase 4 · Varias instancias detrás de un balanceador con autoescalado. Las estadísticas se leen desde la réplica de PostgreSQL. Las visitas cuentan solicitudes de redirección, no personas únicas. Fechas en UTC. <a href="/docs" style="font-size:13px">Documentación de la API</a></footer>
+<section aria-labelledby="storage-title">
+  <h2 id="storage-title">Dónde se guardan las visitas</h2>
+  <button type="button" id="storage" class="secondary">Consultar particiones y réplica</button>
+  <p id="storage-status" role="status"></p>
+  <table hidden id="partitions">
+    <thead><tr><th scope="col">Partición del primario</th><th scope="col">Visitas</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<section aria-labelledby="lb-title">
+  <h2 id="lb-title">Balanceo y autoescalado</h2>
+  <button type="button" id="lb" class="secondary">Consultar instancias</button>
+  <button type="button" id="fail" class="secondary">Simular caída de una instancia</button>
+  <p id="lb-status" role="status"></p>
+  <table hidden id="instances">
+    <thead><tr><th scope="col">Instancia</th><th scope="col">Estado</th><th scope="col">En curso</th><th scope="col">Atendidas</th><th scope="col">Activa (s)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <ol id="events"></ol>
+</section>
+<script>
+const $=id=>document.getElementById(id);const status=msg=>$('status').textContent=msg;
+async function api(path,options={}){const r=await fetch(path,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('key').value,...options.headers}});if(!r.ok){let d=await r.json();if(r.status===404 && path.endsWith('/stats'))return {total:'…',by_day_utc:{}};throw Error(typeof d.detail==='string'?d.detail:'Revisa la dirección: solo HTTP/HTTPS sin espacios ni credenciales.')}return r.status===204?null:r.json()}
+async function load(){try{const rows=await api('/api/links');$('links').replaceChildren();for(const row of rows){const stats=await api('/api/links/'+row.code+'/stats');const a=document.createElement('article'),left=document.createElement('div'),link=document.createElement('a'),p=document.createElement('p'),right=document.createElement('div'),count=document.createElement('div'),btn=document.createElement('button');link.href='/r/'+row.code;link.target='_blank';link.rel='noopener noreferrer';link.textContent=location.host+'/r/'+row.code;p.textContent=row.url;left.append(link,p);right.className='tools';count.className='count';count.textContent=stats.total+' visitas';btn.className='secondary';btn.textContent=row.active?'Desactivar':'Desactivado';btn.disabled=!row.active;btn.onclick=async()=>{try{await api('/api/links/'+row.code,{method:'DELETE'});await load();status('Enlace desactivado.')}catch(e){status(e.message)}};const daily=document.createElement('p');daily.textContent=Object.entries(stats.by_day_utc).map(([day,n])=>day+': '+n+' visitas').join(' / ')||(stats.total==='…'?'Esperando a la réplica':'Sin visitas registradas');left.append(daily);right.append(count,btn);a.append(left,right);$('links').append(a)}status(rows.length?rows.length+(rows.length===1?' enlace cargado.':' enlaces cargados.'):'Aún no hay enlaces. Crea el primero.')}catch(e){status(e.message)}}
+$('refresh').onclick=load;$('create').onsubmit=async e=>{e.preventDefault();try{await api('/api/links',{method:'POST',body:JSON.stringify({url:$('url').value})});$('url').value='';await load();status('Enlace creado. Ábrelo y actualiza para consultar sus visitas.')}catch(e){status(e.message)}};
+$('storage').onclick = async () => {
+  const table = $('partitions');
+  try {
+    const data = await api('/api/fase3');
+    const body = table.tBodies[0];
+    body.replaceChildren();
+    let total = 0;
+    for (const part of data.particiones) {
+      const row = body.insertRow();
+      row.insertCell().textContent = part.nombre;
+      row.insertCell().textContent = part.visitas;
+      total += part.visitas;
+    }
+    table.hidden = false;
+    $('storage-status').textContent = 'Primario: ' + total + ' visitas. Lectura en ' +
+      (data.replica.es_replica ? 'la réplica' : 'el primario') + ': ' + data.replica.visitas + ' visitas.';
+  } catch (error) {
+    table.hidden = true;
+    $('storage-status').textContent = error.message;
+  }
+};
+const tipos={lanzamiento:'Lanzamiento',en_servicio:'En servicio',escalado_salida:'Escalado de salida',escalado_entrada:'Escalado de entrada',falla_simulada:'Falla simulada',falla_detectada:'Falla detectada',terminacion:'Terminación'};
+async function lb(){const table=$('instances');try{const d=await api('/lb/estado');const body=table.tBodies[0];body.replaceChildren();for(const i of d.instancias){const row=body.insertRow();for(const v of [i.id,i.estado,i.en_curso,i.atendidas,i.activa_s])row.insertCell().textContent=v}table.hidden=false;const m=d.metricas_60s;$('lb-status').textContent=d.instancias.length+' instancias (mín. '+d.minimo+', máx. '+d.maximo+', deseadas '+d.deseadas+'). Tasa: '+d.tasa_10s+' sol/s; objetivo '+d.objetivo_rps_por_instancia+' por instancia. Último minuto: '+m.solicitudes+' solicitudes, p95 '+(m.p95_ms??'—')+' ms, '+m.errores_5xx+' errores 5xx.';$('events').replaceChildren(...d.eventos.slice(-10).reverse().map(e=>{const li=document.createElement('li');li.textContent=new Date(e.t*1000).toLocaleTimeString()+' · '+(tipos[e.tipo]||e.tipo)+': '+e.detalle;return li}))}catch(e){table.hidden=true;$('lb-status').textContent=e.message}}
+$('lb').onclick=lb;$('fail').onclick=async()=>{try{const r=await api('/lb/simular-falla',{method:'POST'});$('lb-status').textContent='Se terminó '+r.terminada+'. El balanceador la reemplazará en unos segundos.';setTimeout(lb,3000)}catch(e){$('lb-status').textContent=e.message}};
+</script></html>
